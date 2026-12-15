@@ -116,7 +116,7 @@ export const insightArticles = [
     "slug": "rag-shcho-tse",
     "seoTitle": "RAG: що це, як працює і коли потрібен бізнесу",
     "title": "RAG: що це і як AI шукає відповіді у ваших документах",
-    "description": "RAG (retrieval-augmented generation) простими словами: як AI знаходить відповідь у документах компанії, з чого складається система, як перевірити якість і коли RAG не потрібен.",
+    "description": "RAG (retrieval-augmented generation) простими словами: як AI шукає відповідь у документах компанії, з чого складається система і коли RAG не потрібен.",
     "published": "2026-11-04",
     "updated": "2026-11-04",
     "faq": [
@@ -669,6 +669,7 @@ export const solutionPages = [
   },
   {
     "slug": "saas-onboarding-ai",
+    "seoTitle": "AI-onboarding SaaS: від signup до першої цінності | AI Insider",
     "title": "AI-onboarding для SaaS: від signup до першої цінності",
     "description": "AI-onboarding assistant для SaaS: сегментація, персональний маршрут, база знань, product events і передача customer success.",
     "faq": [
@@ -783,7 +784,7 @@ export const solutionPages = [
   },
   {
     "slug": "ecommerce-automation",
-    "seoTitle": "Автоматизація інтернет-магазину: замовлення та підтримка | AI Insider",
+    "seoTitle": "AI для інтернет-магазину: замовлення та підтримка | AI Insider",
     "title": "AI-автоматизація інтернет-магазину",
     "description": "AI для інтернет-магазину: статус замовлення, маршрутизація підтримки, синхронізація CRM, актуальний каталог та передача складних питань оператору.",
     "faq": [

@@ -708,7 +708,7 @@ return $input.all().map(({ json }) => {
     shortTitle: "RAG простими словами",
     seoTitle: "RAG: що це, як працює і коли потрібен бізнесу",
     description:
-      "RAG (retrieval-augmented generation) простими словами: як AI знаходить відповідь у документах компанії, з чого складається система, як перевірити якість і коли RAG не потрібен.",
+      "RAG (retrieval-augmented generation) простими словами: як AI шукає відповідь у документах компанії, з чого складається система і коли RAG не потрібен.",
     dek: "Модель не знає ваших регламентів, цін і договорів. RAG дає їй знайти потрібний фрагмент і відповісти з посиланням на джерело. Пояснюємо, як це працює і де найчастіше ламається.",
     readTime: "16 хв",
     level: "Пояснення + практичний чеклист",
@@ -2432,6 +2432,7 @@ export const solutionPages = [
     slug: "saas-onboarding-ai",
     kicker: "SAAS · ACTIVATION",
     title: "AI-onboarding для SaaS: від signup до першої цінності",
+    seoTitle: "AI-onboarding SaaS: від signup до першої цінності",
     description:
       "AI-onboarding assistant для SaaS: сегментація, персональний маршрут, база знань, product events і передача customer success.",
     dek: "Новий користувач отримує наступний крок за своїм use case, а команда бачить, де activation зупинився і коли потрібна людина.",
