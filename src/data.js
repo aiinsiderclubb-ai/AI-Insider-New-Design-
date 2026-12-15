@@ -87,6 +87,9 @@ export const caseItems = [
     metric: "539",
     metricLabel: "задач під контролем",
     image: "/assets/case-industrial.png",
+    seoTitle: "Операційна система для креативної агенції на ClickUp | AI Insider",
+    seoDescription:
+      "Кейс операційної системи для креативної агенції: 539 задач під контролем у ClickUp і n8n, звіт за 45 с замість 4 хв, 0 втрат при переносі.",
   },
   {
     index: "02",
@@ -119,6 +122,9 @@ export const caseItems = [
     metric: "500+",
     metricLabel: "відео на місяць",
     image: "/assets/studio/influencers.jpg",
+    seoTitle: "AI-відео для брендів: Content Factory, 500+ роликів | AI Insider",
+    seoDescription:
+      "Content Factory: 500+ AI-відео на місяць, адаптація на 10+ мов, вартість креативу на 80% нижча. Reels, UGC і реклама без нової зйомки.",
   },
 ];
 
@@ -722,3 +728,99 @@ export const projectTeam = [
   ["AI-спеціаліст", "Підключає моделі там, де правил недостатньо, і перевіряє їх на ваших прикладах."],
   ["Власник з вашого боку", "Людина, яка отримує сповіщення про збій і ухвалює рішення."],
 ];
+
+/* Описи (alt) і розміри смислових зображень. Ключ — шлях у /public.
+   Декоративні кадри мають alt: "" навмисно: поруч уже є заголовок або підпис.
+   width/height — природні розміри файлу; у всіх місцях, де їх використовують,
+   CSS сам задає width/height 100% + object-fit, тож вигляд не змінюється. */
+export const imageMeta = {
+  "/assets/sweezy/home.webp": {
+    alt: "Екран «Головна» у застосунку Sweezy: «Твій шлях у Швейцарії», прогрес 0 з 7 кроків і план на сьогодні",
+    width: 750,
+    height: 1630,
+  },
+  "/assets/sweezy/guides.webp": {
+    alt: "Екран «Довідник» у застосунку Sweezy: пошук, фільтри та картки гайдів про життя у Швейцарії",
+    width: 750,
+    height: 1630,
+  },
+  "/assets/sweezy/tools.webp": {
+    alt: "Екран «Інструменти» у застосунку Sweezy: Кар’єрний хаб, готовність документів, німецька щодня",
+    width: 750,
+    height: 1630,
+  },
+  "/assets/sweezy/career.webp": {
+    alt: "Екран «Робота» у застосунку Sweezy: AI Match, збережені вакансії та трекер заявок",
+    width: 750,
+    height: 1630,
+  },
+  "/assets/cases/ai-recruiter-demo-v2-poster.jpg": {
+    alt: "Екран блокування смартфона зі сповіщеннями Telegram від кандидатів і заголовком «Хто відповість кожному?»",
+    width: 720,
+    height: 1280,
+  },
+  "/assets/cases/ai-recruiter-demo-poster.webp": {
+    alt: "",
+    width: 640,
+    height: 1310,
+  },
+  "/assets/studio/influencers.jpg": {
+    alt: "Кадр ролика AI-інфлюенсера: жінка в білому халаті з патчами під очима показує упаковку, внизу субтитри",
+    width: 576,
+    height: 1024,
+  },
+  "/assets/studio/video.jpg": {
+    alt: "Кадр AI-відео: вигляд зверху на заросле подвір’я перед цегляним будинком",
+    width: 576,
+    height: 1036,
+  },
+  "/assets/studio/ugc.jpg": {
+    alt: "Кадр UGC-реклами: сіра туба крему з написом rhode, знята під кутом на бежевому тлі",
+    width: 576,
+    height: 1024,
+  },
+  "/assets/studio/creative.webp": {
+    alt: "Креатив студії: чорний флакон із піпеткою на кам’яному п’єдесталі в диму біля скляної панелі",
+    width: 900,
+    height: 1600,
+  },
+  "/assets/studio/product-shampoo.webp": {
+    alt: "Кадр Product CGI: чорна туба шампуню серед чорних кульок, чорно-біла предметна сцена",
+    width: 720,
+    height: 720,
+  },
+  "/assets/studio/beauty-spf.webp": {
+    alt: "Кадр beauty-рілса: відбиток флакона сонцезахисного спрею SPF 50 на мокрому піску, на нього набігає хвиля",
+    width: 720,
+    height: 1280,
+  },
+  "/assets/studio/interior-entryway.webp": {
+    alt: "Кадр інтер’єрного рілса: вітальня з рифленою стіною, телевізором, круглим дерев’яним столиком і сходами",
+    width: 720,
+    height: 1280,
+  },
+  "/assets/studio/interior-apartment.webp": {
+    alt: "Кадр рілса про простір: мінімалістична вітальня в бежевих тонах з обіднім столом і стільцями",
+    width: 720,
+    height: 1280,
+  },
+  "/assets/case-industrial.png": { alt: "", width: 1672, height: 941 },
+  "/assets/case-retail.jpg": { alt: "", width: 1672, height: 941 },
+  "/assets/editorial-insights.webp": { alt: "", width: 1920, height: 1080 },
+};
+
+/* Props для <img>: alt + width/height. Невідомий файл — порожній alt без розмірів. */
+export function imgProps(src) {
+  const meta = imageMeta[src];
+  return meta
+    ? { alt: meta.alt, width: meta.width, height: meta.height }
+    : { alt: "" };
+}
+
+/* Для зображень, що вже мають заголовок або підпис поруч: alt порожній, розміри є. */
+export function decorativeImgProps(src) {
+  const meta = imageMeta[src];
+  return meta
+    ? { alt: "", width: meta.width, height: meta.height }
+    : { alt: "" };
+}

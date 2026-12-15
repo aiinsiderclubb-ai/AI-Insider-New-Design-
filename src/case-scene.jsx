@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Meta } from "./ui.jsx";
-import { caseShowcase } from "./data.js";
+import { caseShowcase, imgProps } from "./data.js";
 
 /**
  * One case told through its real media: the operations photo, the
@@ -31,7 +31,7 @@ export function CaseScene({
     >
       {media.scene === "phone" ? (
         <div className="showcase-phone">
-          <img src={media.image} alt="" loading="lazy" />
+          <img src={media.image} {...imgProps(media.image)} loading="lazy" />
         </div>
       ) : media.scene === "video" ? (
         <video
@@ -49,7 +49,7 @@ export function CaseScene({
         <img
           className="showcase-media"
           src={media.image}
-          alt=""
+          {...imgProps(media.image)}
           loading="lazy"
         />
       )}

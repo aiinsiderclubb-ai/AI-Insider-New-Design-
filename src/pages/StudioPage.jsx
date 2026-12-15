@@ -10,7 +10,7 @@ import {
 } from "@phosphor-icons/react";
 import { Meta, Reveal } from "../ui.jsx";
 import { useContact } from "../layout.jsx";
-import { studio } from "../data.js";
+import { decorativeImgProps, imgProps, studio } from "../data.js";
 import { ClosingStep } from "../closing.jsx";
 
 const production = [
@@ -48,7 +48,7 @@ function ActiveStudioMedia({ item, playing, onPlayingChange }) {
   }, [item.id, playing]);
 
   if (!item.video) {
-    return <img src={item.poster} alt="" />;
+    return <img src={item.poster} {...imgProps(item.poster)} />;
   }
 
   return (
@@ -201,7 +201,11 @@ export function StudioPage() {
                           onPlayingChange={setPlaying}
                         />
                       ) : (
-                        <img src={item.poster} alt="" loading="lazy" />
+                        <img
+                          src={item.poster}
+                          {...imgProps(item.poster)}
+                          loading="lazy"
+                        />
                       )}
                       <span className="studio-frame-shade" />
                       {item.video && (
@@ -325,7 +329,11 @@ export function StudioPage() {
               <div className="studio-demo-storyboard">
                 {demoFrames.map((item, index) => (
                   <figure key={item.id}>
-                    <img src={item.poster} alt="" loading="lazy" />
+                    <img
+                      src={item.poster}
+                      {...decorativeImgProps(item.poster)}
+                      loading="lazy"
+                    />
                     <figcaption>
                       <span>0{index + 1}</span>
                       {item.title}

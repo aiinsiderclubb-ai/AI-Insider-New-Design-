@@ -6,6 +6,32 @@ import { insightArticles, solutionPages } from "./seo-index.js";
 export const SITE_URL = "https://www.aiinsider.it.com";
 const DEFAULT_IMAGE = `${SITE_URL}/assets/journey/hero.jpg`;
 
+// Natural size and MIME type of every image that is used as og:image.
+// Unknown images get no size tags rather than wrong ones.
+const OG_IMAGE_INFO = {
+  "/assets/journey/hero.jpg": { width: 1920, height: 1082, type: "image/jpeg" },
+  "/assets/editorial-insights.webp": {
+    width: 1920,
+    height: 1080,
+    type: "image/webp",
+  },
+  "/assets/case-industrial.png": { width: 1672, height: 941, type: "image/png" },
+  "/assets/cases/ai-recruiter-demo-poster.webp": {
+    width: 640,
+    height: 1310,
+    type: "image/webp",
+  },
+  "/assets/studio/influencers.jpg": {
+    width: 576,
+    height: 1024,
+    type: "image/jpeg",
+  },
+};
+
+export function ogImageInfo(imageUrl) {
+  return OG_IMAGE_INFO[String(imageUrl).replace(SITE_URL, "")] || null;
+}
+
 const pages = {
   "/": {
     title: "AI-автоматизація бізнесу та AI-агенти | AI Insider",
@@ -38,13 +64,13 @@ const pages = {
     schema: "Service",
   },
   "/about": {
-    title: "Про AI Insider — AI-системи з Києва та Цюриха",
+    title: "Про нас: AI-системи з Києва та Цюриха | AI Insider",
     description:
       "Команда AI Insider проєктує та впроваджує AI-системи для бізнесу: від стратегії й прототипу до інтеграції та масштабування.",
     schema: "AboutPage",
   },
   "/team": {
-    title: "Команда AI Insider — стратегія, інженерія та AI",
+    title: "Команда: стратегія, інженерія та AI-агенти | AI Insider",
     description:
       "Команда AI Insider у Києві та Цюриху: стратегія й аудит процесів, інженерія автоматизації на n8n, AI-агенти й дані та AI-контент студія.",
     schema: "AboutPage",
@@ -333,7 +359,8 @@ export function getSeoForPath(rawPathname) {
     schema: "WebPage",
     noindex: true,
   };
-  const canonical = `${SITE_URL}${pathname === "/" ? "" : pathname}`;
+  // The homepage canonical keeps its trailing slash, as in sitemap.xml.
+  const canonical = `${SITE_URL}${pathname}`;
 
   return {
     pathname,
@@ -392,7 +419,7 @@ export function Seo() {
     });
     upsertMeta('meta[property="og:image:alt"]', {
       property: "og:image:alt",
-      content: `${meta.title} — AI Insider`,
+      content: meta.title,
     });
     upsertMeta('meta[name="twitter:title"]', {
       name: "twitter:title",
@@ -413,11 +440,27 @@ export function Seo() {
       property: "og:image:secure_url",
       content: image,
     });
-    document.head
-      .querySelectorAll(
-        'meta[property="og:image:width"], meta[property="og:image:height"], meta[property="og:image:type"]',
-      )
-      .forEach((node) => node.remove());
+    const imageInfo = ogImageInfo(image);
+    if (imageInfo) {
+      upsertMeta('meta[property="og:image:type"]', {
+        property: "og:image:type",
+        content: imageInfo.type,
+      });
+      upsertMeta('meta[property="og:image:width"]', {
+        property: "og:image:width",
+        content: String(imageInfo.width),
+      });
+      upsertMeta('meta[property="og:image:height"]', {
+        property: "og:image:height",
+        content: String(imageInfo.height),
+      });
+    } else {
+      document.head
+        .querySelectorAll(
+          'meta[property="og:image:width"], meta[property="og:image:height"], meta[property="og:image:type"]',
+        )
+        .forEach((node) => node.remove());
+    }
 
     let script = document.head.querySelector("#page-jsonld");
     if (!script) {

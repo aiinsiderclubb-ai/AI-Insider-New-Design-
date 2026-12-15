@@ -9,6 +9,7 @@ import { CaseScene } from "../case-scene.jsx";
 import {
   caseItems,
   caseShowcase,
+  decorativeImgProps,
   hero,
   manifesto,
   method,
@@ -565,7 +566,11 @@ function CaseShowcase() {
                   className={`showcase-thumb is-${media.scene}`}
                   aria-hidden="true"
                 >
-                  <img src={media.image} alt="" loading="lazy" />
+                  <img
+                    src={media.image}
+                    {...decorativeImgProps(media.image)}
+                    loading="lazy"
+                  />
                 </span>
                 <span className="showcase-index">0{index + 1}</span>
                 <span className="showcase-copy">

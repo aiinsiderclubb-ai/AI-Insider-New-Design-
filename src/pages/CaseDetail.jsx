@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { Device, SplitText } from "../wow.jsx";
 import { Meta, Reveal } from "../ui.jsx";
 import { useContact } from "../layout.jsx";
-import { caseItems } from "../data.js";
+import { caseItems, decorativeImgProps } from "../data.js";
 import { NotFound } from "./NotFound.jsx";
 import { ClosingStep } from "../closing.jsx";
 
@@ -287,7 +287,7 @@ function CaseProofMedia({ image, video, layout, eyebrow }) {
           <source src={video} type="video/mp4" />
         </video>
       ) : (
-        <img src={image} alt="" />
+        <img src={image} {...decorativeImgProps(image)} />
       )}
       {video ? (
         !isPlaying && (
@@ -617,7 +617,10 @@ export function CaseDetail() {
               <Reveal as="article" className="case-row" key={other.slug}>
                 <Link className="case-row-link" to={`/cases/${other.slug}`}>
                   <span className="case-row-shot">
-                    <img src={other.image} alt="" />
+                    <img
+                      src={other.image}
+                      {...decorativeImgProps(other.image)}
+                    />
                     <span className="case-row-index num">{other.index}</span>
                   </span>
                   <span className="case-row-body">
