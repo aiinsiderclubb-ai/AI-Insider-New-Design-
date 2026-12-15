@@ -48,6 +48,8 @@ export function About() {
             <img
               src="/assets/editorial-about.webp"
               alt="Робочий простір між Києвом і Цюрихом"
+              width={1920}
+              height={1080}
             />
             <span className="about-media-shade" />
             <div className="about-media-copy">

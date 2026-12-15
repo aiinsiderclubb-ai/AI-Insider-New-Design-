@@ -33,7 +33,7 @@ test("every public page has unique metadata, one H1 and a connected structured-d
     descriptions.add(description);
     assert.equal(
       attr(html, 'rel="canonical"', "href"),
-      `${site}${route === "/" ? "" : route}`,
+      `${site}${route}`,
       route,
     );
     assert.match(

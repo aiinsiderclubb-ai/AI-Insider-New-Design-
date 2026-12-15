@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { imgProps } from "./data.js";
 
 const reduced = () =>
   typeof window !== "undefined" &&
@@ -657,7 +658,11 @@ export function Device({ video, poster, image, hue, children, label }) {
 
         <div className="dev-screen">
           {image ? (
-            <img className="dev-media dev-shot" src={image} alt="" />
+            <img
+              className="dev-media dev-shot"
+              src={image}
+              {...imgProps(image)}
+            />
           ) : video ? (
             <video
               className="dev-media"
@@ -897,7 +902,11 @@ export function ReelStrip({ items, active, onPick, locked = false }) {
                   tabIndex={-1}
                 />
               ) : item.poster ? (
-                <img src={item.poster} alt="" loading="lazy" />
+                <img
+                  src={item.poster}
+                  {...imgProps(item.poster)}
+                  loading="lazy"
+                />
               ) : (
                 /* this direction has no reel yet — a generated tile beats an
                    empty <video> that renders as a black hole */
